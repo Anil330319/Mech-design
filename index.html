@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Mech Design Calculator</title>
+</head>
+
+<body>
+
+<h1>Mechanical Calculator</h1>
+
+<h2>Conveyor Power Calculator</h2>
+
+<label>Type:</label>
+<select id="type">
+  <option value="horizontal">Horizontal</option>
+  <option value="inclined">Inclined</option>
+</select><br>
+
+<label>Length (m):</label>
+<input id="length"><br>
+
+<label>Load (kg):</label>
+<input id="load"><br>
+
+<label>Speed (m/s):</label>
+<input id="speed"><br>
+
+<label>Friction:</label>
+<input id="friction" value="0.03"><br>
+
+<label>Height (m):</label>
+<input id="height"><br>
+
+<button onclick="calc()">Calculate</button>
+
+<h3 id="result"></h3>
+
+<script>
+function calc() {
+  let type = document.getElementById("type").value;
+  let L = parseFloat(document.getElementById("length").value);
+  let W = parseFloat(document.getElementById("load").value);
+  let V = parseFloat(document.getElementById("speed").value);
+  let f = parseFloat(document.getElementById("friction").value);
+  let H = parseFloat(document.getElementById("height").value) || 0;
+
+  let power;
+
+  if (type === "horizontal") {
+    power = (W * L * f * V) / 1000;
+  } else {
+    power = (W * (L * f + H) * V) / 1000;
+  }
+
+  let hp = power * 1.34;
+
+  document.getElementById("result").innerHTML =
+    "Power: " + power.toFixed(2) + " kW <br> Motor: " + hp.toFixed(2) + " HP";
+}
+</script>
+
+</body>
+</html>
