@@ -1,62 +1,210 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>Mech Design Calculator</title>
+  <title>Mechanical Design Solutions</title>
+  <style>
+    body {
+      font-family: Arial;
+      margin: 0;
+      background: #f4f6f8;
+    }
+
+    header {
+      background: #1e3a8a;
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+
+    nav {
+      background: #111827;
+      padding: 10px;
+      text-align: center;
+    }
+
+    nav a {
+      color: white;
+      margin: 15px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    section {
+      padding: 20px;
+    }
+
+    .box {
+      background: white;
+      padding: 15px;
+      margin: 15px 0;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    input, select, button {
+      margin: 5px;
+      padding: 8px;
+    }
+
+    button {
+      background: #2563eb;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+
+    footer {
+      background: #111827;
+      color: white;
+      text-align: center;
+      padding: 10px;
+    }
+  </style>
 </head>
 
 <body>
 
-<h1>Mechanical Calculator</h1>
+<header>
+  <h1>Mechanical Design Solutions</h1>
+  <p>Conveyor | Screw Feeder | Bearing | Design Services</p>
+</header>
 
+<nav>
+  <a href="#conveyor">Conveyor</a>
+  <a href="#screw">Screw Feeder</a>
+  <a href="#bearing">Bearing</a>
+  <a href="#services">Services</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<section>
+
+<!-- Conveyor -->
+<div class="box" id="conveyor">
 <h2>Conveyor Power Calculator</h2>
 
-<label>Type:</label>
 <select id="type">
   <option value="horizontal">Horizontal</option>
   <option value="inclined">Inclined</option>
 </select><br>
 
-<label>Length (m):</label>
-<input id="length"><br>
+<input id="length" placeholder="Length (m)">
+<input id="load" placeholder="Load (kg)">
+<input id="speed" placeholder="Speed (m/s)">
+<input id="friction" value="0.03" placeholder="Friction">
+<input id="height" placeholder="Height (m)"><br>
 
-<label>Load (kg):</label>
-<input id="load"><br>
+<button onclick="conveyor()">Calculate</button>
 
-<label>Speed (m/s):</label>
-<input id="speed"><br>
+<h3 id="result1"></h3>
+</div>
 
-<label>Friction:</label>
-<input id="friction" value="0.03"><br>
+<!-- Screw Feeder -->
+<div class="box" id="screw">
+<h2>Screw Feeder Calculator</h2>
 
-<label>Height (m):</label>
-<input id="height"><br>
+<input id="dia" placeholder="Diameter (mm)">
+<input id="pitch" placeholder="Pitch (mm)">
+<input id="rpm" placeholder="RPM">
+<input id="density" value="0.7" placeholder="Density">
+<input id="length_sf" placeholder="Length (m)"><br>
 
-<button onclick="calc()">Calculate</button>
+<button onclick="screw()">Calculate</button>
 
-<h3 id="result"></h3>
+<h3 id="result2"></h3>
+</div>
+
+<!-- Bearing -->
+<div class="box" id="bearing">
+<h2>Bearing Selection</h2>
+
+<input id="shaft" placeholder="Shaft Diameter (mm)">
+<button onclick="bearing()">Find</button>
+
+<h3 id="result3"></h3>
+</div>
+
+<!-- Services -->
+<div class="box" id="services">
+<h2>Our Services</h2>
+<ul>
+  <li>Conveyor Design</li>
+  <li>Screw Feeder Design</li>
+  <li>Motor Selection</li>
+  <li>BOM Preparation</li>
+</ul>
+</div>
+
+<!-- Contact -->
+<div class="box" id="contact">
+<h2>Contact for Design Work</h2>
+
+<p>Email: anilkumarsahoo080@gmail.com</p>
+<p>WhatsApp: +919556782538</p>
+
+<a href="#" target="_blank">Submit Requirement (Google Form)</a>
+</div>
+
+</section>
+
+<footer>
+  <p>© 2026 Mechanical Design Solutions</p>
+</footer>
 
 <script>
-function calc() {
+
+// Conveyor
+function conveyor() {
   let type = document.getElementById("type").value;
-  let L = parseFloat(document.getElementById("length").value);
-  let W = parseFloat(document.getElementById("load").value);
-  let V = parseFloat(document.getElementById("speed").value);
-  let f = parseFloat(document.getElementById("friction").value);
-  let H = parseFloat(document.getElementById("height").value) || 0;
+  let L = parseFloat(length.value);
+  let W = parseFloat(load.value);
+  let V = parseFloat(speed.value);
+  let f = parseFloat(friction.value);
+  let H = parseFloat(height.value) || 0;
 
-  let power;
-
-  if (type === "horizontal") {
-    power = (W * L * f * V) / 1000;
-  } else {
-    power = (W * (L * f + H) * V) / 1000;
-  }
+  let power = (type === "horizontal")
+    ? (W * L * f * V) / 1000
+    : (W * (L * f + H) * V) / 1000;
 
   let hp = power * 1.34;
 
-  document.getElementById("result").innerHTML =
-    "Power: " + power.toFixed(2) + " kW <br> Motor: " + hp.toFixed(2) + " HP";
+  result1.innerHTML = "Power: " + power.toFixed(2) + " kW | Motor: " + hp.toFixed(2) + " HP";
 }
+
+// Screw Feeder
+function screw() {
+  let D = dia.value / 1000;
+  let P = pitch.value / 1000;
+  let N = rpm.value;
+  let rho = density.value;
+  let L = length_sf.value;
+
+  let cap = 47.1 * D * D * P * N * rho;
+  let power = (cap * L) / 367;
+
+  result2.innerHTML = "Capacity: " + cap.toFixed(2) + " TPH | Power: " + power.toFixed(2) + " kW";
+}
+
+// Bearing
+function bearing() {
+  let d = parseInt(shaft.value);
+
+  let data = {
+    20: ["6204",47,14],
+    25: ["6205",52,15],
+    30: ["6206",62,16],
+    35: ["6207",72,17],
+    40: ["6208",80,18]
+  };
+
+  if(data[d]){
+    result3.innerHTML = "Bearing: " + data[d][0] +
+    " | OD: " + data[d][1] + " mm | Width: " + data[d][2] + " mm";
+  } else {
+    result3.innerHTML = "No data found";
+  }
+}
+
 </script>
 
 </body>
