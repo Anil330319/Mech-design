@@ -1,0 +1,27 @@
+ let d = parseInt(document.getElementById("shaft").value);
+
+  let bearingData = [
+    {d:20, type:"6204", D:47, B:14},
+    {d:25, type:"6205", D:52, B:15},
+    {d:30, type:"6206", D:62, B:16},
+    {d:35, type:"6207", D:72, B:17},
+    {d:40, type:"6208", D:80, B:18},
+    {d:50, type:"6210", D:90, B:20}
+  ];
+
+  let result = bearingData.find(b => b.d === d);
+
+  if(result){
+    document.getElementById("result").innerHTML =
+      "Bearing: " + result.type + "<br>" +
+      "Outer Dia: " + result.D + " mm<br>" +
+      "Width: " + result.B + " mm";
+  } else {
+    document.getElementById("result").innerHTML =
+      "No standard bearing found. Try nearest size.";
+  }
+}
+</script>
+
+</body>
+</html>
