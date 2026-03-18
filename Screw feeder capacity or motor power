@@ -1,0 +1,26 @@
+<h2>Screw Feeder Calculator</h2>
+
+<label>Diameter (mm):</label>
+<input id="dia"><br>
+
+<label>Pitch (mm):</label>
+<input id="pitch"><br>
+
+<label>RPM:</label>
+<input id="rpm"><br>
+
+<label>Density (t/m³):</label>
+<input id="density" value="0.7"><br>
+
+<label>Length (m):</label>
+<input id="length_sf"><br>
+
+<button onclick="screwCalc()">Calculate</button>
+
+<h3 id="result_sf"></h3>
+
+<script>
+function screwCalc() {
+
+  let D = parseFloat(document.getElementById("dia").value) / 1000; // mm to m
+  let P = parseFloat(document.getElementById("pitch").value) / 100
